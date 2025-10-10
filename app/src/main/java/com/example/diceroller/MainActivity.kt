@@ -74,33 +74,33 @@ fun DiceWithButtonAndImage(modifier: Modifier = Modifier) {
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        if (mostrar) {
+        Row {
+            if (mostrar) {
+                Image(
+                    painter = painterResource(imageResource1),
+                    contentDescription = result1.toString(),
+                    modifier = Modifier.size(0.dp)
+                )
+            } else{
+                Image(
+                    painter = painterResource(imageResource1),
+                    contentDescription = result1.toString()
+                )
+            }
             Image(
-                painter = painterResource(imageResource1),
-                contentDescription = result1.toString(),
-                modifier = Modifier.size(0.dp)
-            )
-        } else{
-            Image(
-                painter = painterResource(imageResource1),
-                contentDescription = result1.toString()
+                painter = painterResource(imageResource2),
+                contentDescription = result2.toString()
+
             )
         }
-
-        Image(
-            painter = painterResource(imageResource2),
-            contentDescription = result2.toString()
-
-        )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
 
             text = "Points: $suma",
             fontSize = 20.sp
         )
-        Row (
-            modifier = modifier,
-        ) {
+        Spacer(modifier = Modifier.height(16.dp))
+        Row{
             Button(
                 onClick = {
                     mostrar = true
